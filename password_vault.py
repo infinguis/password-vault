@@ -1,3 +1,17 @@
+import json
+import os
+
+def load_vault():
+    if os.path.exists("vaultdata.json"):
+        with open("vaultdata.json", "r") as f:
+            return json.load(f)
+    else:
+        return ()
+
+def save_vault(vlt):
+    with open("vaultdata.json", "w") as f:
+        json.dump(vlt, f)
+
 def pw_judge(pw):
 
     hasdigits=any(p.isdigit() for p in pw)
@@ -13,7 +27,7 @@ def pw_judge(pw):
 
 def main():
 
-    vault = {}
+    vault = load_vault()
 
     while True:
         print("\n...The VAULT...")
@@ -28,6 +42,7 @@ def main():
             password = input("Enter password: ")
             strength = pw_judge(password)
             vault[site] = {"password":password, "strength":strength}
+            save_vault(vault)
             print(f"your password for {site} has been saved. Strength: "
                   f"{vault[site]["strength"]}")
         elif choice=="2":
@@ -38,3 +53,5 @@ def main():
             break
         else:
             print("Invalid choice")
+
+main()
