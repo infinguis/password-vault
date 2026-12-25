@@ -26,6 +26,16 @@ def pw_judge(pw):
     else:
         return "Weak"
 
+class Account:
+    def __init__(self, password):
+        self.password = password
+        self.strength = pw_judge(password)
+        self.added = time.strftime("%d, %b %Y. %H:%M")
+
+    def to_dict(self):
+        return {"password": self.password, "strength": self.strength,
+                "added": self.added}
+
 def main():
 
     vault = load_vault()
@@ -41,9 +51,8 @@ def main():
         if choice=="1":
             site = input("Enter site name: ")
             password = input("Enter password: ")
-            strength = pw_judge(password)
-            added = time.strftime("%d %b, %Y %H:%M")
-            vault[site] = {"password":password, "strength":strength, "added": added}
+            account = Account(password)
+            vault[site]=account.to_dict()
             vault[site]["id"]=str(len(vault)).zfill(3)
             save_vault(vault)
             print(f"your password for {site} has been saved. Strength: "
