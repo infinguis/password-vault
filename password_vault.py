@@ -4,8 +4,11 @@ import time
 
 def load_vault():
     if os.path.exists("vaultdata.json"):
-        with open("vaultdata.json", "r") as f:
-            return json.load(f)
+        try:
+            with open("vaultdata.json", "r") as f:
+                return json.load(f)
+        except:
+            return{}
     else:
         return {}
 
@@ -44,7 +47,8 @@ def main():
         print("\n...The VAULT...")
         print("1. Add passwords")
         print("2. View passwords")
-        print("3. Quit")
+        print("3. Search for site")
+        print("4. Quit")
 
         choice=input("Enter your choice(1,2,3):")
 
@@ -59,8 +63,16 @@ def main():
                   f"{vault[site]["strength"]} with the ID {vault[site]["id"]}")
         elif choice=="2":
             for site in vault:
-                print(f"{vault[site]["id"]}{site} -> {vault[site]["strength"]} (added on {vault[site]["added"]})")
+                print(f"{vault[site]["id"]}{site} -> {vault[site]["strength"
+                ]} (added on {vault[site]["added"]})")
         elif choice=="3":
+            target = input("Enter site to search")
+            if target in vault:
+                print(f"{target}->{vault[target]["strength"]
+                }. added on {vault[target]["added"]}")
+            else:
+                print("No entry on that site")
+        elif choice == "4":
             print("Locking vault. Byee")
             break
         else:
