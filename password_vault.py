@@ -1,12 +1,13 @@
 import json
 import os
+import time
 
 def load_vault():
     if os.path.exists("vaultdata.json"):
         with open("vaultdata.json", "r") as f:
             return json.load(f)
     else:
-        return ()
+        return {}
 
 def save_vault(vlt):
     with open("vaultdata.json", "w") as f:
@@ -41,13 +42,15 @@ def main():
             site = input("Enter site name: ")
             password = input("Enter password: ")
             strength = pw_judge(password)
-            vault[site] = {"password":password, "strength":strength}
+            added = time.strftime("%d %b, %Y %H:%M")
+            vault[site] = {"password":password, "strength":strength, "added": added}
+            vault[site]["id"]=str(len(vault)).zfill(3)
             save_vault(vault)
             print(f"your password for {site} has been saved. Strength: "
-                  f"{vault[site]["strength"]}")
+                  f"{vault[site]["strength"]} with the ID {vault[site]["id"]}")
         elif choice=="2":
             for site in vault:
-                print(f"{site} -> {vault[site]["strength"]}")
+                print(f"{vault[site]["id"]}{site} -> {vault[site]["strength"]} (added on {vault[site]["added"]})")
         elif choice=="3":
             print("Locking vault. Byee")
             break
